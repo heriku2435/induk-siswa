@@ -1,0 +1,110 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html,
+  body,
+  #root {
+    min-height: 100%;
+  }
+
+  body {
+    @apply bg-slate-50 text-slate-800;
+  }
+}
+
+/* Scrollbar halus */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply rounded-full bg-slate-300;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  @apply bg-slate-400;
+}
+
+/* Pengaturan cetak dokumen surat resmi (A4 / F4 satu halaman rapi) */
+.print-sheet {
+  background: #ffffff;
+  color: #0f172a;
+  font-family: 'Times New Roman', Times, Georgia, serif;
+  line-height: 1.45;
+}
+
+.print-sheet-a4 {
+  width: 210mm;
+  min-height: 297mm;
+  padding: 14mm 18mm 14mm 18mm;
+}
+
+.print-sheet-f4 {
+  width: 215mm;
+  min-height: 330mm;
+  padding: 14mm 18mm 14mm 18mm;
+}
+
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 0;
+  }
+
+  html,
+  body {
+    background: #ffffff !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .no-print,
+  nav,
+  aside,
+  header {
+    display: none !important;
+  }
+
+  .print-only-container {
+    margin: 0 !important;
+    padding: 0 !important;
+    box-shadow: none !important;
+    border: none !important;
+    background: #ffffff !important;
+    width: 100% !important;
+    max-width: none !important;
+  }
+
+  .print-sheet {
+    box-shadow: none !important;
+    border: none !important;
+    margin: 0 auto !important;
+    page-break-after: avoid;
+    page-break-inside: avoid;
+  }
+
+  .print-sheet-a4 {
+    width: 210mm !important;
+    min-height: 297mm !important;
+    max-height: 297mm !important;
+    overflow: hidden !important;
+    padding: 14mm 18mm 12mm 18mm !important;
+  }
+
+  .print-sheet-f4 {
+    width: 215mm !important;
+    min-height: 330mm !important;
+    max-height: 330mm !important;
+    overflow: hidden !important;
+    padding: 14mm 18mm 12mm 18mm !important;
+  }
+}

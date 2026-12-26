@@ -1,0 +1,14 @@
+{
+  "name": "sdn4-danger-dapodik-bridge",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Skrip sinkronisasi lokal Web Service Dapodik ke Supabase untuk SDN 4 Danger",
+  "scripts": {
+    "sync": "node sync.js"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.49.1",
+    "dotenv": "^16.4.7"
+  }
+}
