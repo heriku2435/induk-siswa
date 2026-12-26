@@ -29,7 +29,7 @@ export default function Layout() {
     { to: '/sync-logs', label: 'Sinkronisasi Dapodik', icon: RefreshCw },
     { to: '/settings', label: 'Profil Sekolah', icon: Settings },
     ...(isSuperAdmin
-      ? [{ to: '/operators', label: 'Manajemen Operator', icon: ShieldCheck }]
+      ? [{ to: '/operators', label: 'Pengguna belajar.id', icon: ShieldCheck }]
       : []),
   ];
 
