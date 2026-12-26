@@ -12,7 +12,7 @@ import {
   CheckCircle2,
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext.jsx';
-import { APP_FULL_NAME, SCHOOL_SHORT_NAME, INTERNAL_ADMIN_DOMAIN } from '../lib/constants.js';
+import { APP_FULL_NAME, SCHOOL_SHORT_NAME } from '../lib/constants.js';
 
 export default function LoginPage() {
   const {
@@ -219,25 +219,11 @@ export default function LoginPage() {
                     required
                     value={username}
                     onChange={(e) => setUsername(e.target.value)}
-                    placeholder="Contoh: bossadmin atau email terdaftar"
+                    placeholder="Masukkan username"
                     autoComplete="username"
                     className="w-full rounded-xl border border-slate-300 py-2.5 pl-10 pr-4 text-sm outline-none transition focus:border-brand-500 focus:ring-2 focus:ring-brand-500/20"
                   />
                 </div>
-                {username.trim() && !username.includes('@') && (
-                  <p className="mt-1 text-[11px] text-slate-500">
-                    Dipetakan otomatis ke akun internal:{' '}
-                    <span className="font-mono font-medium text-slate-700">
-                      {username.trim().toLowerCase()}@{INTERNAL_ADMIN_DOMAIN}
-                    </span>
-                  </p>
-                )}
-                {!username.trim() && (
-                  <p className="mt-1 text-[11px] text-slate-500">
-                    Bisa masuk cukup dengan <strong>username</strong> (tanpa email) atau langsung memakai{' '}
-                    <strong>email yang terdaftar</strong>.
-                  </p>
-                )}
               </div>
 
               <div>
@@ -251,7 +237,7 @@ export default function LoginPage() {
                     required
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
-                    placeholder="Masukkan password Super Admin"
+                    placeholder="Masukkan kata sandi"
                     autoComplete="current-password"
                     className="w-full rounded-xl border border-slate-300 py-2.5 pl-10 pr-10 text-sm outline-none transition focus:border-brand-500 focus:ring-2 focus:ring-brand-500/20"
                   />
