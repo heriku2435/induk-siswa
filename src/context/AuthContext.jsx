@@ -1,6 +1,6 @@
 import React, { createContext, useContext, useEffect, useState, useCallback } from 'react';
 import { supabase, isSupabaseConfigured } from '../lib/supabase.js';
-import { UNAUTHORIZED_MESSAGE } from '../lib/constants.js';
+import { INTERNAL_ADMIN_DOMAIN, UNAUTHORIZED_MESSAGE } from '../lib/constants.js';
 
 const AuthContext = createContext(null);
 
@@ -153,8 +153,13 @@ export function AuthProvider({ children }) {
       throw new Error('Username dan password wajib diisi.');
     }
 
+    // Petakan username tanpa '@' otomatis menjadi domain internal sekolah
+    const mappedEmail = cleanUsername.includes('@')
+      ? cleanUsername
+      : `${cleanUsername}@${INTERNAL_ADMIN_DOMAIN}`;
+
     const { data, error } = await supabase.auth.signInWithPassword({
-      email: cleanUsername,
+      email: mappedEmail,
       password,
     });
 
